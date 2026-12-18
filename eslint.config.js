@@ -6,6 +6,8 @@ const angular = require('angular-eslint');
 module.exports = tseslint.config(
   {
     ignores: ['node_modules/**', 'dist/**', 'coverage/**', 'public/**', 'src/assets/**', 'src/environments/**'],
+  },
+  {
     files: ['**/*.ts'],
     extends: [eslint.configs.recommended, ...tseslint.configs.recommended, ...tseslint.configs.stylistic, ...angular.configs.tsRecommended],
     processor: angular.processInlineTemplates,

@@ -1,12 +1,9 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { LoadingService } from '@core/common/services/services/loading.service';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-loading',
-  standalone: true,
-  imports: [CommonModule],
   templateUrl: './loading.component.html',
   styleUrl: './loading.component.scss',
 })
@@ -14,10 +11,12 @@ export class LoadingComponent implements OnInit, OnDestroy {
   loading = false;
   private loadingSubscription: Subscription = new Subscription();
   private loadingService = inject(LoadingService);
+  private readonly changeDetector = inject(ChangeDetectorRef);
 
   ngOnInit() {
     this.loadingSubscription = this.loadingService.loading$.subscribe(isLoading => {
       this.loading = isLoading;
+      this.changeDetector.markForCheck();
     });
   }
 
